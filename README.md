@@ -12,6 +12,16 @@ An end-to-end data analysis project on **real hospital data**: every inpatient s
 | Median charge per stay | **$47,244** |
 | Primary payer | Medicare 42.3% · Medicaid 28.9% · Private 14.5% · Blue Cross/Blue Shield 9.3% |
 
+## Key findings
+
+From 35 SQL business questions ([full write-up](docs/sql_findings.md)):
+
+- **Prices are mostly unrelated to cost.** For the same DRG at the same severity, the priciest hospital charges 7.5x–18.7x the cheapest. A normal delivery ranges from $5,710 to $75,783.
+- **Sepsis is the single biggest problem:** the #1 illness by stays, 1.47M bed-days, $16.5B in charges and one in three in-hospital deaths.
+- **A few long stays fill the beds.** The 7.7% of stays lasting 15+ days use 37% of all bed-days.
+- **Outcomes differ widely once case mix is accounted for.** Comparable general hospitals range from 0.32x to 1.73x their expected deaths.
+- **Payer type shows up in outcomes.** With the same condition and severity, Medicaid patients leave against medical advice 3x as often as privately insured patients.
+
 ## Business questions
 
 The data supports the questions a hospital system's leadership or a state health department would ask:
@@ -34,10 +44,19 @@ The data supports the questions a hospital system's leadership or a state health
 │   ├── 01_staging.sql          # raw landing table, all TEXT
 │   ├── 02_core_schema.sql      # star schema: 1 fact + 6 dimensions
 │   ├── 03_transform.sql        # typing, cleaning, load, foreign keys, indexes
-│   └── 04_data_quality.sql     # 17 automated data quality checks
+│   ├── 04_data_quality.sql     # 17 automated data quality checks
+│   └── analysis/               # 35 business questions, each with its finding
+│       ├── 00_peer_groups.sql  # classifies hospitals so like is compared with like
+│       ├── 01_overview.sql     # Q1-7   volume, patients, conditions, regions
+│       ├── 02_finance.sql      # Q8-13  charges, costs, markup, price variation
+│       ├── 03_operations.sql   # Q14-20 length of stay, discharge, ED, patient flow
+│       ├── 04_outcomes.sql     # Q21-25 mortality, risk-adjusted performance
+│       ├── 05_payer_mix.sql    # Q26-30 who pays, and whether it matters
+│       └── 06_hospital_benchmarking.sql  # Q31-35 rankings, concentration, scorecard
 ├── docs/
 │   ├── data_dictionary.md      # every table and column
-│   └── data_quality_report.md  # what was found in the data and how it was handled
+│   ├── data_quality_report.md  # what was found in the data and how it was handled
+│   └── sql_findings.md         # top 10 findings and method notes
 └── legacy/                     # the original synthetic-data version of this project
 ```
 
@@ -51,7 +70,12 @@ createdb -U postgres hospital_analytics
 psql -U postgres -d hospital_analytics -f sql/00_build_database.sql
 ```
 
-The build takes about 3 minutes and ends by printing the data quality report.
+The build takes about 3 minutes and ends by printing the data quality report. Then run the analysis, starting with `00_peer_groups.sql`:
+
+```bash
+psql -U postgres -d hospital_analytics -f sql/analysis/00_peer_groups.sql
+psql -U postgres -d hospital_analytics -f sql/analysis/01_overview.sql   # ...through 06
+```
 
 ## Data model
 
@@ -107,7 +131,7 @@ All 2,196,737 source rows load, and no rows are dropped. Problems are fixed with
 ## Roadmap
 
 - [x] **1. Data foundation:** real public dataset, reproducible download, staging → star schema, data quality checks
-- [ ] 2. SQL analysis: rewrite the business questions against the new model
+- [x] **2. SQL analysis:** 35 business questions across 6 themes, with risk-adjusted benchmarking and hospital peer groups
 - [ ] 3. Analytics views: hospital, DRG and payer KPIs (length of stay, mortality, markup, cost per stay)
 - [ ] 4. Python notebook: exploration, hospital benchmarking, risk-adjusted outcomes
 - [ ] 5. Statistics: price variation tests, length of stay and mortality models
