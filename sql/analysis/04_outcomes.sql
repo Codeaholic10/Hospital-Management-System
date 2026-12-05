@@ -88,7 +88,7 @@ hospital_oe AS (
         SUM(r.death_rate)                                  AS expected_deaths
     FROM fact_discharges f
     JOIN state_rate r USING (drg_code, risk_of_mortality)
-    JOIN hospital_peer_group pg USING (facility_id)
+    JOIN analytics.hospital_peer_group pg USING (facility_id)
     WHERE pg.peer_group = 'General acute'
     GROUP BY f.facility_id
     HAVING COUNT(*) >= 2000 AND SUM(r.death_rate) >= 50
@@ -135,7 +135,7 @@ hospital_los AS (
         SUM(s.mean_los)            AS expected_days
     FROM fact_discharges f
     JOIN state_los s USING (drg_code, severity_code)
-    JOIN hospital_peer_group pg USING (facility_id)
+    JOIN analytics.hospital_peer_group pg USING (facility_id)
     WHERE pg.peer_group = 'General acute'
     GROUP BY f.facility_id
     HAVING COUNT(*) >= 2000

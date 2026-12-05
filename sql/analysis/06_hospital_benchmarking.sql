@@ -106,7 +106,7 @@ WITH hosp AS (
         AVG(f.total_costs)                                                    AS avg_cost,
         AVG(f.length_of_stay)                                                 AS avg_los
     FROM fact_discharges f
-    JOIN hospital_peer_group pg USING (facility_id)
+    JOIN analytics.hospital_peer_group pg USING (facility_id)
     WHERE pg.peer_group = 'General acute' AND f.total_charges >= 100
     GROUP BY f.facility_id
     HAVING COUNT(*) >= 1000
@@ -158,7 +158,7 @@ hosp AS (
     FROM fact_discharges f
     JOIN los_norm  l USING (drg_code, severity_code)
     LEFT JOIN death_rate d USING (drg_code, risk_of_mortality)
-    JOIN hospital_peer_group pg USING (facility_id)
+    JOIN analytics.hospital_peer_group pg USING (facility_id)
     WHERE pg.peer_group = 'General acute'
     GROUP BY f.facility_id
     HAVING COUNT(*) >= 5000

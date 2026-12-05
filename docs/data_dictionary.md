@@ -44,6 +44,54 @@ Database built by `sql/00_build_database.sql`. Source column names (from the SPA
 | `dim_mdc` | 26 | `mdc_code` (e.g. 5) | `mdc_description` (e.g. DISEASES AND DISORDERS OF THE CIRCULATORY SYSTEM) |
 | `dim_severity` | 5 | `severity_code` (0–4) | `severity_description` (Undetermined, Minor, Moderate, Major, Extreme) |
 
+## Analytics layer
+
+Built by `sql/05_analytics_layer.sql` in the `analytics` schema and tested by `sql/06_analytics_checks.sql`. Everything except `analytics.discharges` is a materialized view. Run `SELECT analytics.refresh_all();` after reloading the fact table.
+
+**Shared definitions** (used by every object below):
+
+| Term | Definition |
+|---|---|
+| Death | `patient_disposition = 'Expired'` (in-hospital death) |
+| Valid charges | `total_charges >= 100`. All money metrics use only these stays (42 stays excluded) |
+| Payer group | `analytics.payer_group()`: Medicare, Medicaid, Private (Private Health Insurance + Blue Cross/Blue Shield), Self-pay, Other, Unknown |
+| LOS band | `analytics.los_band()`: 1-3, 4-7, 8-14, 15-30, 31+ days |
+| Expected value | Statewide average for stays in the same DRG and severity (LOS, charges, costs) or the same DRG and risk of mortality (deaths) |
+| O/E | Observed ÷ expected. 1 = as expected, above 1 = longer stays or more deaths than the case mix predicts. Statewide O/E is exactly 1 by construction |
+| Benchmarkable | General acute hospital with 1,000+ stays (144 hospitals). Mortality O/E is stable only when `expected_deaths` is about 50 or more |
+
+### analytics.hospital_kpis — one row per hospital (205)
+
+| Column | Description |
+|---|---|
+| `facility_id`, `facility_name`, `hospital_county`, `region` | Hospital identity |
+| `peer_group` | General acute, or Specialty: single service / children's / cancer / end-of-life |
+| `is_benchmarkable` | Fair to rank against other hospitals (see above) |
+| `stays`, `bed_days` | Volume |
+| `avg_severity`, `pct_major_extreme`, `pct_surgical` | Case mix |
+| `avg_los`, `expected_bed_days`, `los_oe`, `excess_bed_days` | Length of stay, raw and risk-adjusted. Negative excess = shorter than expected |
+| `deaths`, `mortality_pct`, `expected_deaths`, `mortality_oe` | In-hospital mortality, raw and risk-adjusted |
+| `total_charges`, `total_costs`, `markup` | Money. Markup = charges ÷ costs |
+| `avg_cost_per_stay`, `cost_per_day` | Cost efficiency |
+| `charge_index`, `cost_index` | Charges (or costs) ÷ expected for the hospital's case mix. 1.5 = 50% above the state average for the same patients |
+| `pct_emergency_dept`, `pct_left_ama`, `pct_discharged_home`, `pct_out_of_state` | Patient flow |
+| `pct_medicare`, `pct_medicaid`, `pct_private`, `pct_self_pay` | Payer mix |
+
+### Other objects
+
+| Object | Grain | Columns |
+|---|---|---|
+| `analytics.discharges` (view) | one row per stay (2,196,737) | All fact columns with descriptions joined in, plus `region`, `peer_group`, `age_group_order`, `los_band`, `is_death`, `is_left_ama`, `is_discharged_home`, `payer_group`, `has_valid_charges`. Redacted stays show `region = 'Redacted'` |
+| `analytics.drg_kpis` | one row per DRG (336) | `stays`, `pct_of_stays`, `bed_days`, `pct_of_bed_days`, `avg_los`, `median_los`, `deaths`, `mortality_pct`, `pct_major_extreme`, `pct_emergency_dept`, `hospitals`, `total_charges`, `total_costs`, `markup`, `median_charge`, `avg_cost` |
+| `analytics.payer_kpis` | one row per payer group (6) | `stays`, `pct_of_stays`, `pct_of_costs`, `avg_los`, `los_oe`, `avg_severity`, `mortality_pct`, `pct_left_ama`, `pct_emergency_dept`, `avg_cost` |
+| `analytics.region_kpis` | one row per region (8) | `hospitals`, `stays`, `bed_days`, `avg_los`, `los_oe`, `mortality_pct`, `total_charges`, `total_costs`, `markup`, `cost_per_day`, `pct_medicare`, `pct_medicaid`, `pct_private`. Excludes redacted stays |
+| `analytics.hospital_drg_prices` | hospital × DRG × severity with 20+ stays | `stays`, `median_charge`, `median_cost`, `state_median_charge`, `price_ratio` (hospital median ÷ state median) |
+| `analytics.statewide_kpis` | one row | `stays`, `hospitals`, `bed_days`, `avg_los`, `median_los`, `deaths`, `mortality_pct`, `total_charges`, `total_costs`, `markup`, `median_charge`, `avg_cost_per_stay`, `pct_emergency_dept`, `pct_government_payer` |
+| `analytics.hospital_peer_group` | one row per hospital | `stays`, `top_mdc_pct`, `pct_pediatric`, `pct_cancer`, `pct_end_of_life`, `peer_group` |
+| `analytics.los_norms` | DRG × severity | `stays`, `mean_los` |
+| `analytics.mortality_norms` | DRG × risk of mortality | `stays`, `death_rate` |
+| `analytics.charge_norms` | DRG × severity | `stays`, `mean_charges`, `mean_costs` |
+
 ## Glossary
 
 - **SPARCS:** Statewide Planning and Research Cooperative System. New York State's all-payer database of every hospital discharge.

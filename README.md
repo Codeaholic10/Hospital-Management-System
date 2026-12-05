@@ -45,8 +45,10 @@ The data supports the questions a hospital system's leadership or a state health
 │   ├── 02_core_schema.sql      # star schema: 1 fact + 6 dimensions
 │   ├── 03_transform.sql        # typing, cleaning, load, foreign keys, indexes
 │   ├── 04_data_quality.sql     # 17 automated data quality checks
+│   ├── 05_analytics_layer.sql  # analytics schema: peer groups, norms, KPI views
+│   ├── 06_analytics_checks.sql # 14 reconciliation tests for the KPI views
 │   └── analysis/               # 35 business questions, each with its finding
-│       ├── 00_peer_groups.sql  # classifies hospitals so like is compared with like
+│       ├── 00_peer_groups.sql  # which hospitals are fair to compare, and why
 │       ├── 01_overview.sql     # Q1-7   volume, patients, conditions, regions
 │       ├── 02_finance.sql      # Q8-13  charges, costs, markup, price variation
 │       ├── 03_operations.sql   # Q14-20 length of stay, discharge, ED, patient flow
@@ -70,16 +72,39 @@ createdb -U postgres hospital_analytics
 psql -U postgres -d hospital_analytics -f sql/00_build_database.sql
 ```
 
-The build takes about 3 minutes and ends by printing the data quality report. Then run the analysis, starting with `00_peer_groups.sql`:
+The build takes about 3 minutes. It prints the data quality report and the analytics reconciliation tests, all of which should PASS. Then run any analysis file:
 
 ```bash
-psql -U postgres -d hospital_analytics -f sql/analysis/00_peer_groups.sql
-psql -U postgres -d hospital_analytics -f sql/analysis/01_overview.sql   # ...through 06
+psql -U postgres -d hospital_analytics -f sql/analysis/01_overview.sql   # 00 through 06
 ```
+
+After reloading the data, recalculate the KPI views with `SELECT analytics.refresh_all();`.
 
 ## Data model
 
-Raw CSV → `staging.stg_discharges` (TEXT, loaded exactly as published) → typed star schema:
+The data moves through three layers:
+
+| Layer | Schema | Contents |
+|---|---|---|
+| Raw | `staging` | `stg_discharges`: the CSV exactly as published, all TEXT |
+| Core | `public` | Typed star schema: `fact_discharges` + 6 dimensions (below) |
+| Analytics | `analytics` | Business definitions and KPIs for dashboards, notebooks and BI tools |
+
+**Analytics layer**: each KPI is defined once, so every tool reports the same numbers:
+
+| Object | Grain | Use it for |
+|---|---|---|
+| `analytics.discharges` | one row per stay | flat, labelled table for Power BI / Tableau / pandas |
+| `analytics.hospital_kpis` | one row per hospital | volume, case mix, risk-adjusted LOS and mortality (O/E), markup, case-mix-adjusted charge index, payer mix |
+| `analytics.drg_kpis` | one row per DRG | volume, bed-days, LOS, mortality, charges, markup |
+| `analytics.payer_kpis` | one row per payer group | share of stays and costs, risk-adjusted LOS, mortality, AMA rate |
+| `analytics.region_kpis` | one row per region | volume, LOS O/E, markup, cost per day, payer mix |
+| `analytics.hospital_drg_prices` | hospital × DRG × severity | typical charge vs the state median (price ratio) |
+| `analytics.statewide_kpis` | one row | headline numbers |
+| `analytics.hospital_peer_group` | one row per hospital | general acute vs specialty classification |
+| `analytics.los_norms`, `mortality_norms`, `charge_norms` | DRG × severity / risk | statewide expected values used for risk adjustment |
+
+**Core star schema:**
 
 ```mermaid
 erDiagram
@@ -132,7 +157,7 @@ All 2,196,737 source rows load, and no rows are dropped. Problems are fixed with
 
 - [x] **1. Data foundation:** real public dataset, reproducible download, staging → star schema, data quality checks
 - [x] **2. SQL analysis:** 35 business questions across 6 themes, with risk-adjusted benchmarking and hospital peer groups
-- [ ] 3. Analytics views: hospital, DRG and payer KPIs (length of stay, mortality, markup, cost per stay)
+- [x] **3. Analytics layer:** `analytics` schema with KPI views by hospital, DRG, payer and region, risk-adjustment norms and 14 reconciliation tests
 - [ ] 4. Python notebook: exploration, hospital benchmarking, risk-adjusted outcomes
 - [ ] 5. Statistics: price variation tests, length of stay and mortality models
 - [ ] 6. Dashboard (Power BI or Tableau)

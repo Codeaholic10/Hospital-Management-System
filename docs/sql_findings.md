@@ -4,7 +4,7 @@
 
 | File | Theme | Questions |
 |---|---|---|
-| [00_peer_groups.sql](../sql/analysis/00_peer_groups.sql) | Which hospitals are fair to compare | setup |
+| [00_peer_groups.sql](../sql/analysis/00_peer_groups.sql) | Which hospitals are fair to compare (built as `analytics.hospital_peer_group`) | peer groups |
 | [01_overview.sql](../sql/analysis/01_overview.sql) | Volume, patients, conditions, regions | Q1–Q7 |
 | [02_finance.sql](../sql/analysis/02_finance.sql) | Charges, costs, markup, price variation | Q8–Q13 |
 | [03_operations.sql](../sql/analysis/03_operations.sql) | Length of stay, discharge, ED, patient flow | Q14–Q20 |
@@ -27,7 +27,7 @@
 
 ## Method notes
 
-- **Peer groups:** 25 specialty hospitals with 1,000+ stays are excluded from benchmarking (Q10, Q13, Q24, Q25, Q34, Q35). These are rehab, psychiatric, addiction, orthopedic, cancer, children's and palliative hospitals. Without the exclusion, a palliative-care hospital tops the mortality ranking at 11.7x expected and rehab hospitals look best with almost no deaths. The rule uses each hospital's own patient mix and is documented in `00_peer_groups.sql`.
+- **Peer groups:** 25 specialty hospitals with 1,000+ stays are excluded from benchmarking (Q10, Q13, Q24, Q25, Q34, Q35). These are rehab, psychiatric, addiction, orthopedic, cancer, children's and palliative hospitals. Without the exclusion, a palliative-care hospital tops the mortality ranking at 11.7x expected and rehab hospitals look best with almost no deaths. The rule uses each hospital's own patient mix. It is built with the database in `sql/05_analytics_layer.sql`, and `00_peer_groups.sql` lists the excluded hospitals.
 - **Risk adjustment:** expected deaths and expected bed-days use indirect standardization. Each stay is given the statewide average outcome for its DRG and its risk or severity class, and the hospital's total is compared with what it actually had. The O/E ratios are point estimates; confidence intervals and significance tests come later in the roadmap (statistics step).
 - **Money:** charges are list prices, not payments. The 42 stays with charges under $100 are excluded from financial questions.
 - **Volume thresholds:** hospital rankings require 1,000+ stays (2,000+ for risk-adjusted outcomes, 5,000+ for the scorecard) so that small hospitals don't produce extreme ratios by chance.
@@ -37,6 +37,7 @@
 After building the database (see the [README](../README.md)), run from the repository root:
 
 ```bash
-psql -U postgres -d hospital_analytics -f sql/analysis/00_peer_groups.sql
-psql -U postgres -d hospital_analytics -f sql/analysis/01_overview.sql   # ...through 06
+psql -U postgres -d hospital_analytics -f sql/analysis/01_overview.sql   # 00 through 06
 ```
+
+The same KPIs are available pre-computed in the `analytics` schema (see [data_dictionary.md](data_dictionary.md#analytics-layer)). For example, `analytics.hospital_kpis` holds each hospital's mortality and length-of-stay O/E.

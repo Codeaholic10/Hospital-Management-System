@@ -50,7 +50,7 @@ ORDER BY GROUPING(fa.health_service_area), markup DESC;
 
 
 -- Q10. Which general hospitals (1,000+ stays) mark up costs the most and
---      the least? (specialty hospitals excluded, see 00_peer_groups.sql)
+--      the least? (specialty hospitals excluded, see analysis/00_peer_groups.sql)
 --
 --   Finding: Mount Sinai South Nassau charges 7.2x its costs. At the other
 --   end, BronxCare (facility 1178) charges 0.6x its estimated costs, i.e.
@@ -61,7 +61,7 @@ WITH hosp AS (
         COUNT(*)                                       AS stays,
         SUM(f.total_charges) / SUM(f.total_costs)      AS markup
     FROM fact_discharges f
-    JOIN hospital_peer_group pg USING (facility_id)
+    JOIN analytics.hospital_peer_group pg USING (facility_id)
     WHERE pg.peer_group = 'General acute' AND f.total_charges >= 100
     GROUP BY f.facility_id
     HAVING COUNT(*) >= 1000
@@ -166,7 +166,7 @@ WITH hosp AS (
         COUNT(*)                                   AS stays,
         SUM(f.total_costs) / SUM(f.length_of_stay) AS cost_per_day
     FROM fact_discharges f
-    JOIN hospital_peer_group pg USING (facility_id)
+    JOIN analytics.hospital_peer_group pg USING (facility_id)
     WHERE pg.peer_group = 'General acute' AND f.total_charges >= 100
     GROUP BY f.facility_id
     HAVING COUNT(*) >= 1000

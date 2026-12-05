@@ -1,11 +1,10 @@
 -- =====================================================================
 -- 00_peer_groups.sql — Which hospitals are fair to compare?
--- Run once before the other analysis files.
 --
 -- Benchmarking a rehab hospital (almost no deaths) or a palliative-care
 -- hospital (most patients die) against general hospitals produces
--- meaningless rankings. This table classifies every hospital from its
--- own patient mix, so the rule is reproducible and needs no outside list:
+-- meaningless rankings, so every hospital is put in a peer group based
+-- on its own patient mix:
 --
 --   end-of-life     20%+ of stays end in death or hospice
 --   cancer          25%+ of stays have a cancer (CCSR NEO*) diagnosis
@@ -14,63 +13,38 @@
 --                   e.g. orthopedics, psychiatry, rehab, addiction
 --   general acute   everything else
 --
--- The cut-offs sit in clear gaps in the data: for example, the four
--- cancer hospitals have 42-50% cancer stays and the next hospital has 11%.
--- Result: 25 specialty hospitals with 1,000+ stays (see docs/sql_findings.md).
+-- The classification is built with the database, as the materialized view
+-- analytics.hospital_peer_group (sql/05_analytics_layer.sql). The questions
+-- in this folder that benchmark hospitals compare general acute hospitals only.
 -- =====================================================================
-
-DROP TABLE IF EXISTS hospital_peer_group;
-
-CREATE TABLE hospital_peer_group AS
-WITH mdc_share AS (
-    SELECT facility_id, MAX(pct) AS top_mdc_pct
-    FROM (
-        SELECT facility_id,
-               100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY facility_id) AS pct
-        FROM fact_discharges
-        WHERE facility_id IS NOT NULL
-        GROUP BY facility_id, mdc_code
-    ) x
-    GROUP BY facility_id
-),
-mix AS (
-    SELECT
-        facility_id,
-        COUNT(*)                                                                    AS stays,
-        100.0 * AVG((age_group = '0-17')::INT)                                      AS pct_pediatric,
-        100.0 * AVG((diagnosis_code LIKE 'NEO%')::INT)                              AS pct_cancer,
-        100.0 * AVG((patient_disposition = 'Expired'
-                     OR patient_disposition LIKE 'Hospice%')::INT)                  AS pct_end_of_life
-    FROM fact_discharges
-    WHERE facility_id IS NOT NULL
-    GROUP BY facility_id
-)
-SELECT
-    m.facility_id,
-    m.stays,
-    ROUND(s.top_mdc_pct, 1)       AS top_mdc_pct,
-    ROUND(m.pct_pediatric, 1)     AS pct_pediatric,
-    ROUND(m.pct_cancer, 1)        AS pct_cancer,
-    ROUND(m.pct_end_of_life, 1)   AS pct_end_of_life,
-    CASE
-        WHEN m.pct_end_of_life >= 20 THEN 'Specialty: end-of-life'
-        WHEN m.pct_cancer      >= 25 THEN 'Specialty: cancer'
-        WHEN m.pct_pediatric   >= 50 THEN 'Specialty: children''s'
-        WHEN s.top_mdc_pct     >= 35 THEN 'Specialty: single service'
-        ELSE 'General acute'
-    END                           AS peer_group
-FROM mix m
-JOIN mdc_share s USING (facility_id);
-
-ALTER TABLE hospital_peer_group ADD PRIMARY KEY (facility_id);
 
 
 -- How many hospitals, and how much volume, fall in each peer group?
+--
+--   Finding: 163 general acute hospitals (144 with 1,000+ stays) handle
+--   92% of stays. 25 specialty hospitals with 1,000+ stays are excluded
+--   from hospital benchmarking.
 SELECT
     peer_group,
     COUNT(*)                                   AS hospitals,
     COUNT(*) FILTER (WHERE stays >= 1000)      AS hospitals_1000_plus,
-    SUM(stays)                                 AS stays
-FROM hospital_peer_group
+    SUM(stays)                                 AS stays,
+    ROUND(100.0 * SUM(stays) / SUM(SUM(stays)) OVER (), 1) AS pct_of_stays
+FROM analytics.hospital_peer_group
 GROUP BY peer_group
 ORDER BY stays DESC;
+
+
+-- Which specialty hospitals (1,000+ stays) are excluded, and why?
+SELECT
+    pg.peer_group,
+    fa.facility_name,
+    pg.stays,
+    pg.top_mdc_pct,
+    pg.pct_pediatric,
+    pg.pct_cancer,
+    pg.pct_end_of_life
+FROM analytics.hospital_peer_group pg
+JOIN dim_facility fa USING (facility_id)
+WHERE pg.peer_group <> 'General acute' AND pg.stays >= 1000
+ORDER BY pg.peer_group, pg.stays DESC;
