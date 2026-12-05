@@ -1,0 +1,8 @@
+# Raw downloads are large (~1 GB); recreate with scripts/download_data.py
+data/raw/
+*.part
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
