@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "p2_prices",
+  "displayName": "Prices and markup",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v11_05ec62da1873",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v12_367817abdccc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v01_bd3ca287a80a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v07_d7372a692e31",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v08_c0d802900bf7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v09_30e56ad0a1f9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v13_240009b0aef3",
+      "target": "v10_cecae80313ba",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v11_05ec62da1873",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v12_367817abdccc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v01_bd3ca287a80a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v07_d7372a692e31",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v08_c0d802900bf7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v09_30e56ad0a1f9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v14_13a1ac073b80",
+      "target": "v10_cecae80313ba",
+      "type": "NoFilter"
+    }
+  ]
+}

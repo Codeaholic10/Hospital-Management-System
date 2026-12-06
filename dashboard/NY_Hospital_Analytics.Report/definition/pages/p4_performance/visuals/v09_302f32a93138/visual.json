@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "v09_302f32a93138",
+  "position": {
+    "x": 20,
+    "y": 748,
+    "z": 10000,
+    "width": 1240,
+    "height": 44,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "O/E = observed \u00f7 expected for patients with the same DRG and risk group (1 = as expected). Outlier flags use overdispersion-adjusted 99.8% limits (Spiegelhalter method), see docs/statistical_findings.md. Mortality O/E is shown for hospitals with 50+ expected deaths, plus confirmed outliers.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

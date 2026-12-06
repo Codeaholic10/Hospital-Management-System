@@ -1,0 +1,212 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "v08_faf3b2df53f4",
+  "position": {
+    "x": 660,
+    "y": 128,
+    "z": 9000,
+    "width": 600,
+    "height": 610,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "hospital_label"
+                }
+              },
+              "queryRef": "hospitals.hospital_label",
+              "nativeQueryRef": "hospital_label",
+              "displayName": "Hospital"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "hospitals.region",
+              "nativeQueryRef": "region",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark Stays"
+                }
+              },
+              "queryRef": "_Measures.Benchmark Stays",
+              "nativeQueryRef": "Benchmark Stays",
+              "displayName": "Stays"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark LOS O/E"
+                }
+              },
+              "queryRef": "_Measures.Benchmark LOS O/E",
+              "nativeQueryRef": "Benchmark LOS O/E",
+              "displayName": "LOS O/E"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark Mortality O/E"
+                }
+              },
+              "queryRef": "_Measures.Benchmark Mortality O/E",
+              "nativeQueryRef": "Benchmark Mortality O/E",
+              "displayName": "Mortality O/E"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Benchmark Charge Index"
+                }
+              },
+              "queryRef": "_Measures.Benchmark Charge Index",
+              "nativeQueryRef": "Benchmark Charge Index",
+              "displayName": "Charge index"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "mortality_outlier"
+                }
+              },
+              "queryRef": "hospitals.mortality_outlier",
+              "nativeQueryRef": "mortality_outlier",
+              "displayName": "Mortality outlier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospitals"
+                    }
+                  },
+                  "Property": "los_outlier"
+                }
+              },
+              "queryRef": "hospitals.los_outlier",
+              "nativeQueryRef": "los_outlier",
+              "displayName": "Length-of-stay outlier"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Benchmark Mortality O/E"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scorecard: general hospitals with 1,000+ stays (highest mortality O/E first)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

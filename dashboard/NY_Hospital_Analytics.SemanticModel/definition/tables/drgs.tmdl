@@ -1,0 +1,127 @@
+table drgs
+	lineageTag: 1e05620e-75c4-56eb-8961-06f66698e991
+
+	column drg_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: drg_code
+		lineageTag: cafa7a0d-cced-535d-8da1-1b1ec65a4c27
+
+		annotation SummarizationSetBy = User
+
+	column drg_description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drg_description
+		lineageTag: 577bb190-2481-5acf-8100-05cb677eede6
+
+		annotation SummarizationSetBy = User
+
+	column medical_surgical
+		dataType: string
+		summarizeBy: none
+		sourceColumn: medical_surgical
+		lineageTag: 22ee9fea-5062-5ccc-b71c-fea2391f5440
+
+		annotation SummarizationSetBy = User
+
+	column stays
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: stays
+		lineageTag: 9e895b6c-4dfc-5f9d-b6b9-40f7ed642b13
+
+		annotation SummarizationSetBy = User
+
+	column bed_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: bed_days
+		lineageTag: 0e37d160-d5f3-5116-9105-800e49b4fc94
+
+		annotation SummarizationSetBy = User
+
+	column avg_los
+		dataType: double
+		isHidden
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: avg_los
+		lineageTag: c04cc836-0997-5a00-9d7c-f9611d1e9005
+
+		annotation SummarizationSetBy = User
+
+	column mortality_pct
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: mortality_pct
+		lineageTag: 123c2515-6ab6-5586-8ae3-d2bdac30d03d
+
+		annotation SummarizationSetBy = User
+
+	column markup
+		dataType: double
+		isHidden
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: markup
+		lineageTag: bc22fff8-1b60-5567-b319-fcedc5c15874
+
+		annotation SummarizationSetBy = User
+
+	column median_charge
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: median_charge
+		lineageTag: a8b94193-7b87-5fe7-917f-1ea4207ebd78
+
+		annotation SummarizationSetBy = User
+
+	column avg_cost
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: avg_cost
+		lineageTag: 6df9b9ca-3cd5-56ea-bdc4-4c1915bb1eaf
+
+		annotation SummarizationSetBy = User
+
+	column drg_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drg_label
+		lineageTag: b9d9714c-1a2f-5e29-9550-6dd3e075415b
+
+		annotation SummarizationSetBy = User
+
+	partition drgs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "drgs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"drg_code", Int64.Type},
+				        {"drg_description", type text},
+				        {"medical_surgical", type text},
+				        {"stays", Int64.Type},
+				        {"bed_days", Int64.Type},
+				        {"avg_los", type number},
+				        {"mortality_pct", type number},
+				        {"markup", type number},
+				        {"median_charge", type number},
+				        {"avg_cost", type number},
+				        {"drg_label", type text}
+				    }, "en-US")
+				in
+				    Typed
+

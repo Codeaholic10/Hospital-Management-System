@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "v06_1326f236d6d2",
+  "position": {
+    "x": 1020,
+    "y": 72,
+    "z": 7000,
+    "width": 240,
+    "height": 58,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mdc"
+                    }
+                  },
+                  "Property": "mdc_label"
+                }
+              },
+              "queryRef": "mdc.mdc_label",
+              "nativeQueryRef": "mdc_label",
+              "displayName": "Body system (MDC)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

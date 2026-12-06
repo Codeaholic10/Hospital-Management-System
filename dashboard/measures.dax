@@ -1,0 +1,239 @@
+// =====================================================================
+// DAX measures for the NY Hospital Analytics dashboard
+//
+// Create a table named _Measures (Home > Enter data > OK, then delete its
+// column once a measure exists), select it, and add each measure below with
+// New measure. Set the format and display folder shown in each header.
+//
+// Every ratio is SUM(observed) / SUM(expected) over the rows in the current
+// filter, so risk-adjusted measures (O/E, charge index) are correct at any
+// level: a hospital, a region, a payer, a DRG, or any combination.
+// =====================================================================
+
+
+// ---------- Volume ----------------------------------------------------
+
+// Format: #,0   Folder: Volume
+Stays = SUM ( discharge_summary[stays] )
+
+// Format: #,0   Folder: Volume
+Bed Days = SUM ( discharge_summary[bed_days] )
+
+// Format: #,0   Folder: Volume
+// Redacted stays have no hospital, so they are not counted
+Hospitals = DISTINCTCOUNTNOBLANK ( discharge_summary[facility_id] )
+
+// Format: 0.0%   Folder: Volume
+// Share of the stays in the current visual (respects slicers)
+% of Stays = DIVIDE ( [Stays], CALCULATE ( [Stays], ALLSELECTED () ) )
+
+
+// ---------- Length of stay --------------------------------------------
+
+// Format: 0.00   Folder: Length of stay
+Avg Length of Stay = DIVIDE ( [Bed Days], [Stays] )
+
+// Format: #,0   Folder: Length of stay
+Expected Bed Days = SUM ( discharge_summary[expected_bed_days] )
+
+// Format: 0.00   Folder: Length of stay
+// Observed / expected bed-days for the same DRG and severity. 1 = as expected
+LOS O/E = DIVIDE ( [Bed Days], [Expected Bed Days] )
+
+// Format: #,0   Folder: Length of stay
+Excess Bed Days = [Bed Days] - [Expected Bed Days]
+
+// Format: 0.0%   Folder: Length of stay
+Long Stays % = DIVIDE ( SUM ( discharge_summary[long_stays] ), [Stays] )
+
+// Format: 0.0%   Folder: Length of stay
+// Share of bed-days used by stays of 15+ days
+Long Stay Bed-Day Share = DIVIDE ( SUM ( discharge_summary[long_stay_bed_days] ), [Bed Days] )
+
+
+// ---------- Outcomes ----------------------------------------------------
+
+// Format: #,0   Folder: Outcomes
+Deaths = SUM ( discharge_summary[deaths] )
+
+// Format: 0.00%   Folder: Outcomes
+Mortality % = DIVIDE ( [Deaths], [Stays] )
+
+// Format: #,0   Folder: Outcomes
+Expected Deaths = SUM ( discharge_summary[expected_deaths] )
+
+// Format: 0.00   Folder: Outcomes
+// Observed / expected deaths for the same DRG and APR risk of mortality. 1 = as expected
+Mortality O/E = DIVIDE ( SUM ( discharge_summary[deaths_risk_rated] ), [Expected Deaths] )
+
+// Format: 0.0%   Folder: Outcomes
+Left AMA % = DIVIDE ( SUM ( discharge_summary[left_ama] ), [Stays] )
+
+// Format: 0.0%   Folder: Outcomes
+Discharged Home % = DIVIDE ( SUM ( discharge_summary[discharged_home] ), [Stays] )
+
+// Format: 0.0%   Folder: Outcomes
+ED Admission % = DIVIDE ( SUM ( discharge_summary[ed_stays] ), [Stays] )
+
+
+// ---------- Finance (stays with charges >= $100) ------------------------
+
+// Format: \$#,0   Folder: Finance
+Total Charges = SUM ( discharge_summary[total_charges] )
+
+// Format: \$#,0   Folder: Finance
+Total Costs = SUM ( discharge_summary[total_costs] )
+
+// Format: 0.00\x   Folder: Finance
+// Charges / estimated costs
+Markup = DIVIDE ( [Total Charges], [Total Costs] )
+
+// Format: $#,0   Folder: Finance
+Avg Cost per Stay = DIVIDE ( [Total Costs], SUM ( discharge_summary[priced_stays] ) )
+
+// Format: $#,0   Folder: Finance
+Cost per Bed Day = DIVIDE ( [Total Costs], SUM ( discharge_summary[priced_bed_days] ) )
+
+// Format: 0.00   Folder: Finance
+// Charges / expected charges for the same DRG and severity. 1.5 = 50% above the state average
+Charge Index = DIVIDE ( [Total Charges], SUM ( discharge_summary[expected_charges] ) )
+
+// Format: 0.00   Folder: Finance
+Cost Index = DIVIDE ( [Total Costs], SUM ( discharge_summary[expected_costs] ) )
+
+// Format: 0.0%   Folder: Finance
+% of Costs = DIVIDE ( [Total Costs], CALCULATE ( [Total Costs], ALLSELECTED () ) )
+
+
+// ---------- Payer mix ---------------------------------------------------
+// KEEPFILTERS: if a payer slicer is set, the other payers read 0% rather than
+// being re-counted.
+
+// Format: 0.0%   Folder: Payer mix
+Medicare % = DIVIDE ( CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] = "Medicare" ) ), [Stays] )
+
+// Format: 0.0%   Folder: Payer mix
+Medicaid % = DIVIDE ( CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] = "Medicaid" ) ), [Stays] )
+
+// Format: 0.0%   Folder: Payer mix
+Private % = DIVIDE ( CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] = "Private" ) ), [Stays] )
+
+// Format: 0.0%   Folder: Payer mix
+Government Payer % =
+DIVIDE (
+    CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] IN { "Medicare", "Medicaid" } ) ),
+    [Stays]
+)
+
+
+// ---------- Statewide reference (ignores every filter) -------------------
+
+// Format: 0.00%   Folder: Statewide
+Statewide Mortality % = CALCULATE ( [Mortality %], REMOVEFILTERS () )
+
+// Format: 0.00   Folder: Statewide
+Statewide Avg Length of Stay = CALCULATE ( [Avg Length of Stay], REMOVEFILTERS () )
+
+// Format: 0.00\x   Folder: Statewide
+Statewide Markup = CALCULATE ( [Markup], REMOVEFILTERS () )
+
+// Format: $#,0   Folder: Statewide
+Statewide Cost per Bed Day = CALCULATE ( [Cost per Bed Day], REMOVEFILTERS () )
+
+// Format: +0.00;-0.00;0.00   Folder: Statewide
+Markup vs State = [Markup] - [Statewide Markup]
+
+
+// ---------- Labels ------------------------------------------------------
+
+// Folder: Labels
+// Shows what the slicers are set to, for the page header
+Selection Label =
+VAR Regions =
+    IF ( ISFILTERED ( hospitals[region] ),
+        CONCATENATEX ( VALUES ( hospitals[region] ), hospitals[region], ", " ), "All regions" )
+VAR Payers =
+    IF ( ISFILTERED ( payer_groups[payer_group] ),
+        CONCATENATEX ( VALUES ( payer_groups[payer_group] ), payer_groups[payer_group], ", " ), "all payers" )
+VAR Ages =
+    IF ( ISFILTERED ( age_groups[age_group] ),
+        "ages " & CONCATENATEX ( VALUES ( age_groups[age_group] ), age_groups[age_group], ", " ), "all ages" )
+RETURN
+    Regions & " · " & Payers & " · " & Ages & " · " & FORMAT ( [Stays], "#,0" ) & " stays"
+
+// Folder: Labels
+// Peer group of the selected hospital (hospital detail page)
+Peer Group Label = SELECTEDVALUE ( hospitals[peer_group], "Select one hospital" )
+
+// Folder: Labels
+Mortality Outlier Label = SELECTEDVALUE ( hospitals[mortality_outlier], "Select one hospital" )
+
+// Folder: Labels
+LOS Outlier Label = SELECTEDVALUE ( hospitals[los_outlier], "Select one hospital" )
+
+// Folder: Labels
+// Dynamic title for the hospital detail page
+Hospital Title =
+IF (
+    HASONEVALUE ( hospitals[hospital_label] ),
+    VALUES ( hospitals[hospital_label] ) & " vs New York State",
+    "Select one hospital"
+)
+
+
+// ---------- Dashboard helpers --------------------------------------------
+// Used by specific visuals so they need no visual-level filters:
+// a measure that returns BLANK hides the row or point.
+
+// Format: #,0   Folder: Helpers
+// Stays excluding the 5,295 stays whose hospital is redacted (for hospital/region axes)
+Stays (Named Hospitals) = CALCULATE ( [Stays], NOT ISBLANK ( discharge_summary[facility_id] ) )
+
+// Format: 0.00   Folder: Helpers
+Markup (Named Hospitals) = CALCULATE ( [Markup], NOT ISBLANK ( discharge_summary[facility_id] ) )
+
+// Format: 0.00   Folder: Helpers
+LOS O/E (Named Hospitals) = CALCULATE ( [LOS O/E], NOT ISBLANK ( discharge_summary[facility_id] ) )
+
+// Format: #,0   Folder: Helpers
+Bed Days (Top 10 DRGs) =
+IF ( RANKX ( ALLSELECTED ( drgs[drg_label] ), [Bed Days], , DESC ) <= 10, [Bed Days] )
+
+// Format: #,0   Folder: Helpers
+Stays (Top 10 DRGs) =
+IF ( RANKX ( ALLSELECTED ( drgs[drg_label] ), [Stays], , DESC ) <= 10, [Stays] )
+
+// Format: #,0   Folder: Helpers
+// General acute hospitals with 1,000+ stays only, top 15 by excess bed-days
+Excess Bed Days (Top 15 Hospitals) =
+VAR Bench = FILTER ( ALLSELECTED ( hospitals[hospital_label], hospitals[is_benchmarkable] ), hospitals[is_benchmarkable] )
+RETURN
+    IF (
+        SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE ()
+            && RANKX ( Bench, [Excess Bed Days], , DESC ) <= 15,
+        [Excess Bed Days]
+    )
+
+// Format: 0.00   Folder: Helpers
+Benchmark Cost Index = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [Cost Index] )
+
+// Format: 0.00   Folder: Helpers
+Benchmark Charge Index = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [Charge Index] )
+
+// Format: 0.00   Folder: Helpers
+Benchmark LOS O/E = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [LOS O/E] )
+
+// Format: 0.00   Folder: Helpers
+// Mortality O/E is only stable with about 50+ expected deaths; confirmed outliers are always shown
+Benchmark Mortality O/E =
+IF (
+    SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE ()
+        && (
+            SELECTEDVALUE ( hospitals[expected_deaths] ) >= 50
+                || SELECTEDVALUE ( hospitals[mortality_outlier] ) <> "Within limits"
+        ),
+    [Mortality O/E]
+)
+
+// Format: #,0   Folder: Helpers
+Benchmark Stays = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [Stays] )

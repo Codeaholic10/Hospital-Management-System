@@ -1,0 +1,269 @@
+table discharge_summary
+	lineageTag: 260198af-a5d7-5b09-ba45-ac96b0b99214
+
+	column facility_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: facility_id
+		lineageTag: 457ba39b-c664-51b5-9113-62e717fd4f71
+
+		annotation SummarizationSetBy = User
+
+	column drg_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: drg_code
+		lineageTag: 3ecdfaec-1498-5e9b-9237-10d858534b21
+
+		annotation SummarizationSetBy = User
+
+	column mdc_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: mdc_code
+		lineageTag: 71a1ce7a-956e-58d4-a847-c5bfb1f05ab5
+
+		annotation SummarizationSetBy = User
+
+	column severity_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: severity_code
+		lineageTag: 60952c74-6ea1-5ad6-abc6-641055d8c2d0
+
+		annotation SummarizationSetBy = User
+
+	column payer_group
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: payer_group
+		lineageTag: 4816e061-8a60-5828-92cc-1d98039c5682
+
+		annotation SummarizationSetBy = User
+
+	column age_group
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: age_group
+		lineageTag: 7fd41a31-2fae-510c-bbae-850b1d1b19e7
+
+		annotation SummarizationSetBy = User
+
+	column stays
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: stays
+		lineageTag: 3edffa18-ca05-5daf-a40c-74b9a804283f
+
+		annotation SummarizationSetBy = User
+
+	column bed_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: bed_days
+		lineageTag: fca2caa2-acaa-50cd-9052-c5912edfa504
+
+		annotation SummarizationSetBy = User
+
+	column expected_bed_days
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: expected_bed_days
+		lineageTag: ad940e35-58fe-5e9b-8ccb-58ea26c0e242
+
+		annotation SummarizationSetBy = User
+
+	column long_stays
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: long_stays
+		lineageTag: e3c3e09a-a4fc-5461-abb9-6e931b271218
+
+		annotation SummarizationSetBy = User
+
+	column long_stay_bed_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: long_stay_bed_days
+		lineageTag: 2915dfef-f001-5fa9-847a-6c5deb2bf1be
+
+		annotation SummarizationSetBy = User
+
+	column deaths
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: deaths
+		lineageTag: 95ad6e32-ed2d-58db-9954-c838d9413403
+
+		annotation SummarizationSetBy = User
+
+	column deaths_risk_rated
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: deaths_risk_rated
+		lineageTag: 241c1a2f-b1f1-5ee3-a4ad-7d716a74eecc
+
+		annotation SummarizationSetBy = User
+
+	column expected_deaths
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: expected_deaths
+		lineageTag: 5bc0277e-4208-573e-9cdc-3c8ebd26307e
+
+		annotation SummarizationSetBy = User
+
+	column left_ama
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: left_ama
+		lineageTag: bcaba376-5ee2-5baa-9499-cdfe754d7585
+
+		annotation SummarizationSetBy = User
+
+	column discharged_home
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: discharged_home
+		lineageTag: 9582146b-bbed-533b-b9cf-737d47ba77fd
+
+		annotation SummarizationSetBy = User
+
+	column hospice
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: hospice
+		lineageTag: dd9000ef-a521-50dc-ae24-ae08136a3fb6
+
+		annotation SummarizationSetBy = User
+
+	column ed_stays
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: ed_stays
+		lineageTag: 0c075494-33b5-5e81-a84d-44780c251782
+
+		annotation SummarizationSetBy = User
+
+	column priced_stays
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: priced_stays
+		lineageTag: b4e325ff-ad19-59dc-b01c-359e2dbe883b
+
+		annotation SummarizationSetBy = User
+
+	column priced_bed_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: priced_bed_days
+		lineageTag: f8f1a0e4-7d62-56dd-bf89-6df510bd5333
+
+		annotation SummarizationSetBy = User
+
+	column total_charges
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: total_charges
+		lineageTag: 34428d92-9557-5ec6-90ac-9cb76eeb11e3
+
+		annotation SummarizationSetBy = User
+
+	column total_costs
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: total_costs
+		lineageTag: 35f90549-63f2-5c3a-84d4-a73bbd60f9fa
+
+		annotation SummarizationSetBy = User
+
+	column expected_charges
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: expected_charges
+		lineageTag: 39b7b7d5-0806-5d3e-9faf-b2ecabf76d3c
+
+		annotation SummarizationSetBy = User
+
+	column expected_costs
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: expected_costs
+		lineageTag: 6afcd087-7c18-5189-b5be-ec91ecf740e4
+
+		annotation SummarizationSetBy = User
+
+	partition discharge_summary = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "discharge_summary.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"facility_id", Int64.Type},
+				        {"drg_code", Int64.Type},
+				        {"mdc_code", Int64.Type},
+				        {"severity_code", Int64.Type},
+				        {"payer_group", type text},
+				        {"age_group", type text},
+				        {"stays", Int64.Type},
+				        {"bed_days", Int64.Type},
+				        {"expected_bed_days", type number},
+				        {"long_stays", Int64.Type},
+				        {"long_stay_bed_days", Int64.Type},
+				        {"deaths", Int64.Type},
+				        {"deaths_risk_rated", Int64.Type},
+				        {"expected_deaths", type number},
+				        {"left_ama", Int64.Type},
+				        {"discharged_home", Int64.Type},
+				        {"hospice", Int64.Type},
+				        {"ed_stays", Int64.Type},
+				        {"priced_stays", Int64.Type},
+				        {"priced_bed_days", Int64.Type},
+				        {"total_charges", type number},
+				        {"total_costs", type number},
+				        {"expected_charges", type number},
+				        {"expected_costs", type number}
+				    })
+				in
+				    Typed
+

@@ -1,0 +1,35 @@
+table severity
+	lineageTag: 216b0424-4a88-5033-868e-4e5d325dede7
+
+	column severity_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: severity_code
+		lineageTag: 88459ded-d190-5378-bafe-472ca0c4df06
+
+		annotation SummarizationSetBy = User
+
+	column severity_description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity_description
+		sortByColumn: severity_code
+		lineageTag: d9714b66-392b-5852-b5ca-43308d3ccff4
+
+		annotation SummarizationSetBy = User
+
+	partition severity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "severity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"severity_code", Int64.Type},
+				        {"severity_description", type text}
+				    }, "en-US")
+				in
+				    Typed
+

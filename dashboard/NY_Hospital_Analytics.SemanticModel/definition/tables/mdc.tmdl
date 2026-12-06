@@ -1,0 +1,44 @@
+table mdc
+	lineageTag: 72052ba9-3cf7-5eb7-aadf-c02fa3c4e391
+
+	column mdc_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: mdc_code
+		lineageTag: 48f27a09-c257-5973-a3d5-f92f5ca1c88f
+
+		annotation SummarizationSetBy = User
+
+	column mdc_description
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: mdc_description
+		lineageTag: 0f352667-74c5-502a-b943-c4d5f4477a57
+
+		annotation SummarizationSetBy = User
+
+	column mdc_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mdc_label
+		lineageTag: 723b55c5-3d9f-52b7-bf1f-35083939ac9c
+
+		annotation SummarizationSetBy = User
+
+	partition mdc = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "mdc.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"mdc_code", Int64.Type},
+				        {"mdc_description", type text},
+				        {"mdc_label", type text}
+				    }, "en-US")
+				in
+				    Typed
+

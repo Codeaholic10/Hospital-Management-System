@@ -1,0 +1,35 @@
+relationship 58d074bc-fd3e-58fa-a646-4b3af285bf2e
+	fromColumn: discharge_summary.facility_id
+	toColumn: hospitals.facility_id
+
+relationship 8ecd33a5-3359-5113-8a98-751e1e510036
+	fromColumn: discharge_summary.drg_code
+	toColumn: drgs.drg_code
+
+relationship 58c85cb0-7fc3-5d53-8468-db5e13df3e23
+	fromColumn: discharge_summary.mdc_code
+	toColumn: mdc.mdc_code
+
+relationship 1adfa3b8-e4ea-5543-87fc-f4c082a28611
+	fromColumn: discharge_summary.severity_code
+	toColumn: severity.severity_code
+
+relationship ef8d394f-1477-54e3-856a-90d33e328f17
+	fromColumn: discharge_summary.payer_group
+	toColumn: payer_groups.payer_group
+
+relationship db1eef83-f90d-5dcd-9a50-bf382bd059ba
+	fromColumn: discharge_summary.age_group
+	toColumn: age_groups.age_group
+
+relationship 8be73679-0f32-5964-a2ca-e5f82f8723a3
+	fromColumn: hospital_drg_prices.facility_id
+	toColumn: hospitals.facility_id
+
+relationship 3d9e7d67-d21d-524c-b4d3-c373afb20ed5
+	fromColumn: hospital_drg_prices.drg_code
+	toColumn: drgs.drg_code
+
+relationship 6a55ff2a-3198-54d8-b0ba-f5da958b63cc
+	fromColumn: hospital_drg_prices.severity_code
+	toColumn: severity.severity_code

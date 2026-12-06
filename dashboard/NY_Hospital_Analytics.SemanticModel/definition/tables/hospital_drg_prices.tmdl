@@ -1,0 +1,152 @@
+table hospital_drg_prices
+	lineageTag: 6d68e907-28ce-5e6b-8f82-99b57607ace0
+
+	column facility_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: facility_id
+		lineageTag: 138dee8b-3a60-533b-9bb6-f7e8a19ade3b
+
+		annotation SummarizationSetBy = User
+
+	column facility_name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: facility_name
+		lineageTag: c80fd6c1-7e0b-5b9b-b060-79cf6ce5cde8
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+		lineageTag: 6c5a4811-6929-5ea1-8fcb-ed4bc4c1a350
+
+		annotation SummarizationSetBy = User
+
+	column drg_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: drg_code
+		lineageTag: 8e390396-a1ac-512a-a0ba-63c1fae0e9ac
+
+		annotation SummarizationSetBy = User
+
+	column drg_description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drg_description
+		lineageTag: ababd2c0-16a8-54f2-bd92-65b5ca142bbf
+
+		annotation SummarizationSetBy = User
+
+	column severity_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: severity_code
+		lineageTag: 97e79a45-3e22-5220-8008-919cef9ee19e
+
+		annotation SummarizationSetBy = User
+
+	column severity_description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity_description
+		lineageTag: 29d8a578-0378-5161-a3e4-f02288b6f9ea
+
+		annotation SummarizationSetBy = User
+
+	column stays
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: stays
+		lineageTag: f7a519e0-5545-5d34-a26d-755a7e70e363
+
+		annotation SummarizationSetBy = User
+
+	column median_charge
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: median_charge
+		lineageTag: f2ee4b3b-4e7e-52e8-a212-7d2af687f8c0
+
+		annotation SummarizationSetBy = User
+
+	column median_cost
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: median_cost
+		lineageTag: 01428b67-9ff5-5e0c-b044-c41e8c276b82
+
+		annotation SummarizationSetBy = User
+
+	column state_median_charge
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: state_median_charge
+		lineageTag: 4214b5cf-0f37-5dfd-a37e-307073b46c00
+
+		annotation SummarizationSetBy = User
+
+	column price_ratio
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: price_ratio
+		lineageTag: 37ceb4e0-a6e2-53df-a3b5-0e70d90f7d8d
+
+		annotation SummarizationSetBy = User
+
+	column hospital_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hospital_label
+		lineageTag: d6e6cd1d-5498-54b1-a12b-90bfcc7bb346
+
+		annotation SummarizationSetBy = User
+
+	column drg_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drg_label
+		lineageTag: c8976ed8-567c-5f7a-b94d-09fa90aefde3
+
+		annotation SummarizationSetBy = User
+
+	partition hospital_drg_prices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "hospital_drg_prices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"facility_id", Int64.Type},
+				        {"facility_name", type text},
+				        {"region", type text},
+				        {"drg_code", Int64.Type},
+				        {"drg_description", type text},
+				        {"severity_code", Int64.Type},
+				        {"severity_description", type text},
+				        {"stays", Int64.Type},
+				        {"median_charge", type number},
+				        {"median_cost", type number},
+				        {"state_median_charge", type number},
+				        {"price_ratio", type number},
+				        {"hospital_label", type text},
+				        {"drg_label", type text}
+				    }, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "discharge_summary", "hospitals", "drgs", "mdc", "severity", "payer_groups", "age_groups", "hospital_drg_prices", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table discharge_summary
+ref table hospitals
+ref table drgs
+ref table mdc
+ref table severity
+ref table payer_groups
+ref table age_groups
+ref table hospital_drg_prices
+ref table _Measures

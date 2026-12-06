@@ -469,6 +469,56 @@ FROM fact_discharges;
 
 
 -- ---------------------------------------------------------------------
+-- 10. analytics.pbi_discharge_summary — fact table for the Power BI model
+--
+-- Grain: hospital x DRG x MDC x severity x payer group x age group
+-- (~445k rows instead of 2.2M). It carries observed AND expected values
+-- (bed-days, deaths, charges, costs), so ratios such as LOS O/E,
+-- mortality O/E and the charge index stay correct under any filter:
+-- each is SUM(observed) / SUM(expected) over the selected rows.
+-- ---------------------------------------------------------------------
+
+CREATE MATERIALIZED VIEW analytics.pbi_discharge_summary AS
+SELECT
+    f.facility_id,
+    f.drg_code,
+    f.mdc_code,
+    f.severity_code,
+    analytics.payer_group(f.payer_primary)                                                AS payer_group,
+    f.age_group,
+
+    COUNT(*)                                                                              AS stays,
+    SUM(f.length_of_stay)                                                                 AS bed_days,
+    SUM(ln.mean_los)                                                                      AS expected_bed_days,
+    COUNT(*) FILTER (WHERE f.length_of_stay >= 15)                                        AS long_stays,
+    COALESCE(SUM(f.length_of_stay) FILTER (WHERE f.length_of_stay >= 15), 0)              AS long_stay_bed_days,
+
+    COUNT(*) FILTER (WHERE f.patient_disposition = 'Expired')                             AS deaths,
+    COUNT(*) FILTER (WHERE f.patient_disposition = 'Expired' AND mn.death_rate IS NOT NULL) AS deaths_risk_rated,
+    COALESCE(SUM(mn.death_rate), 0)                                                       AS expected_deaths,
+    COUNT(*) FILTER (WHERE f.patient_disposition = 'Left Against Medical Advice')         AS left_ama,
+    COUNT(*) FILTER (WHERE f.patient_disposition = 'Home or Self Care')                   AS discharged_home,
+    COUNT(*) FILTER (WHERE f.patient_disposition LIKE 'Hospice%')                         AS hospice,
+    COUNT(*) FILTER (WHERE f.is_emergency_dept)                                           AS ed_stays,
+
+    COUNT(*) FILTER (WHERE f.total_charges >= 100)                                        AS priced_stays,
+    COALESCE(SUM(f.length_of_stay) FILTER (WHERE f.total_charges >= 100), 0)              AS priced_bed_days,
+    COALESCE(SUM(f.total_charges) FILTER (WHERE f.total_charges >= 100), 0)               AS total_charges,
+    COALESCE(SUM(f.total_costs)   FILTER (WHERE f.total_charges >= 100), 0)               AS total_costs,
+    COALESCE(SUM(cn.mean_charges), 0)                                                     AS expected_charges,
+    COALESCE(SUM(cn.mean_costs), 0)                                                       AS expected_costs
+FROM fact_discharges f
+JOIN analytics.los_norms            ln ON ln.drg_code = f.drg_code AND ln.severity_code = f.severity_code
+LEFT JOIN analytics.mortality_norms mn ON mn.drg_code = f.drg_code AND mn.risk_of_mortality = f.risk_of_mortality
+LEFT JOIN analytics.charge_norms    cn ON cn.drg_code = f.drg_code AND cn.severity_code = f.severity_code
+                                      AND f.total_charges >= 100
+GROUP BY f.facility_id, f.drg_code, f.mdc_code, f.severity_code, analytics.payer_group(f.payer_primary), f.age_group;
+
+CREATE UNIQUE INDEX ON analytics.pbi_discharge_summary
+    (facility_id, drg_code, mdc_code, severity_code, payer_group, age_group) NULLS NOT DISTINCT;
+
+
+-- ---------------------------------------------------------------------
 -- Refresh everything, in dependency order, after the fact table changes
 -- ---------------------------------------------------------------------
 
@@ -485,5 +535,6 @@ BEGIN
     REFRESH MATERIALIZED VIEW analytics.region_kpis;
     REFRESH MATERIALIZED VIEW analytics.hospital_drg_prices;
     REFRESH MATERIALIZED VIEW analytics.statewide_kpis;
+    REFRESH MATERIALIZED VIEW analytics.pbi_discharge_summary;
 END
 $$;

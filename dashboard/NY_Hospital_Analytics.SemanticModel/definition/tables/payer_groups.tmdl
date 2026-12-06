@@ -1,0 +1,35 @@
+table payer_groups
+	lineageTag: e9396cf5-f394-5120-9c10-88699cbc230e
+
+	column payer_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payer_group
+		sortByColumn: payer_sort
+		lineageTag: 73c20fc9-2629-53ea-af99-1172b6783abf
+
+		annotation SummarizationSetBy = User
+
+	column payer_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: payer_sort
+		lineageTag: ff6235a1-d907-51c4-b399-2320653fc9c1
+
+		annotation SummarizationSetBy = User
+
+	partition payer_groups = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "payer_groups.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"payer_group", type text},
+				        {"payer_sort", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+

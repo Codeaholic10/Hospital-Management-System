@@ -6,3 +6,7 @@ data/raw/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Power BI project local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

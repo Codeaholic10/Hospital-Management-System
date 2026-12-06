@@ -1,6 +1,6 @@
 -- =====================================================================
 -- 06_analytics_checks.sql
--- Reconciliation tests for the analytics layer. Every KPI table must add
+-- Reconciliation tests for the analytics layer (including the Power BI fact). Every KPI table must add
 -- back up to fact_discharges, and the risk-adjustment norms must balance
 -- statewide (observed = expected across all stays, by construction).
 -- Every row should read PASS.
@@ -75,6 +75,21 @@ LATERAL (VALUES
     (13, 'statewide mortality O/E = 1',
          1::NUMERIC, ROUND(balance.mortality_oe, 9)),
     (14, 'statewide charge index = 1',
-         1::NUMERIC, ROUND(balance.charge_index, 9))
+         1::NUMERIC, ROUND(balance.charge_index, 9)),
+    (15, 'pbi_discharge_summary stays = all stays',
+         fact.stays::NUMERIC,
+         (SELECT SUM(stays) FROM analytics.pbi_discharge_summary)),
+    (16, 'pbi_discharge_summary deaths = all deaths',
+         fact.deaths::NUMERIC,
+         (SELECT SUM(deaths) FROM analytics.pbi_discharge_summary)),
+    (17, 'pbi_discharge_summary charges = all valid charges',
+         fact.valid_charges,
+         (SELECT SUM(total_charges) FROM analytics.pbi_discharge_summary)),
+    (18, 'pbi_discharge_summary LOS O/E = 1 statewide',
+         1::NUMERIC,
+         (SELECT ROUND(SUM(bed_days) / SUM(expected_bed_days), 9) FROM analytics.pbi_discharge_summary)),
+    (19, 'pbi_discharge_summary mortality O/E = 1 statewide',
+         1::NUMERIC,
+         (SELECT ROUND(SUM(deaths_risk_rated) / SUM(expected_deaths), 9) FROM analytics.pbi_discharge_summary))
 ) AS c (check_id, check_name, expected, actual)
 ORDER BY c.check_id;

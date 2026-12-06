@@ -91,6 +91,7 @@ Built by `sql/05_analytics_layer.sql` in the `analytics` schema and tested by `s
 | `analytics.los_norms` | DRG × severity | `stays`, `mean_los` |
 | `analytics.mortality_norms` | DRG × risk of mortality | `stays`, `death_rate` |
 | `analytics.charge_norms` | DRG × severity | `stays`, `mean_charges`, `mean_costs` |
+| `analytics.pbi_discharge_summary` | hospital × DRG × MDC × severity × payer group × age group (450,445 rows) | Power BI fact table. Counts and sums: `stays`, `bed_days`, `expected_bed_days`, `long_stays`, `long_stay_bed_days`, `deaths`, `deaths_risk_rated`, `expected_deaths`, `left_ama`, `discharged_home`, `hospice`, `ed_stays`, `priced_stays`, `priced_bed_days`, `total_charges`, `total_costs`, `expected_charges`, `expected_costs`. Any ratio is SUM(observed) ÷ SUM(expected) over the filtered rows |
 
 ## Glossary
 

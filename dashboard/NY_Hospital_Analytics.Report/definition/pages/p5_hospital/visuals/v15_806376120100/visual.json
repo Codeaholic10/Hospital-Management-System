@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "v15_806376120100",
+  "position": {
+    "x": 860,
+    "y": 300,
+    "z": 16000,
+    "width": 400,
+    "height": 490,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "price_ratio"
+                }
+              },
+              "queryRef": "hospital_drg_prices.price_ratio",
+              "nativeQueryRef": "price_ratio",
+              "displayName": "vs state"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "stays"
+                }
+              },
+              "queryRef": "hospital_drg_prices.stays",
+              "nativeQueryRef": "stays",
+              "displayName": "Stays"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "severity_description"
+                }
+              },
+              "queryRef": "hospital_drg_prices.severity_description",
+              "nativeQueryRef": "severity_description",
+              "displayName": "Severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "drg_label"
+                }
+              },
+              "queryRef": "hospital_drg_prices.drg_label",
+              "nativeQueryRef": "drg_label",
+              "displayName": "DRG"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hospital_drg_prices"
+                  }
+                },
+                "Property": "stays"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Typical charge vs state median (2.0 = twice), most common stays first'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

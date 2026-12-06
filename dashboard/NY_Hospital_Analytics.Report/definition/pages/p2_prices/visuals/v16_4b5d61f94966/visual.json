@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "v16_4b5d61f94966",
+  "position": {
+    "x": 440,
+    "y": 505,
+    "z": 17000,
+    "width": 820,
+    "height": 280,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "hospital_label"
+                }
+              },
+              "queryRef": "hospital_drg_prices.hospital_label",
+              "nativeQueryRef": "hospital_label",
+              "displayName": "Hospital"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "hospital_drg_prices.region",
+              "nativeQueryRef": "region",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "stays"
+                }
+              },
+              "queryRef": "hospital_drg_prices.stays",
+              "nativeQueryRef": "stays",
+              "displayName": "Stays"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "median_charge"
+                }
+              },
+              "queryRef": "hospital_drg_prices.median_charge",
+              "nativeQueryRef": "median_charge",
+              "displayName": "Median charge"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "state_median_charge"
+                }
+              },
+              "queryRef": "hospital_drg_prices.state_median_charge",
+              "nativeQueryRef": "state_median_charge",
+              "displayName": "State median"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hospital_drg_prices"
+                    }
+                  },
+                  "Property": "price_ratio"
+                }
+              },
+              "queryRef": "hospital_drg_prices.price_ratio",
+              "nativeQueryRef": "price_ratio",
+              "displayName": "Price ratio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hospital_drg_prices"
+                  }
+                },
+                "Property": "price_ratio"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What each hospital typically charges vs the state median'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

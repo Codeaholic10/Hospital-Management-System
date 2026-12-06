@@ -1,0 +1,35 @@
+table age_groups
+	lineageTag: bcd18a67-43e7-55b7-9d51-7e7f7c6d4963
+
+	column age_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_group
+		sortByColumn: age_sort
+		lineageTag: cb34ece6-9860-5d4e-9584-1555863047e0
+
+		annotation SummarizationSetBy = User
+
+	column age_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: age_sort
+		lineageTag: 08e981a4-4f2e-5217-ac6a-30caea23729e
+
+		annotation SummarizationSetBy = User
+
+	partition age_groups = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "age_groups.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"age_group", type text},
+				        {"age_sort", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+

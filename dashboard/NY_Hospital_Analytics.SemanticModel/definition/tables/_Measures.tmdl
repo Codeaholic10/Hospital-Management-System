@@ -1,0 +1,298 @@
+table _Measures
+	lineageTag: b582f3ce-9fd6-5634-b599-dc61df992f28
+
+	measure Stays = SUM ( discharge_summary[stays] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 7309275d-66cf-59b7-b4c5-80756abd5a28
+
+	measure 'Bed Days' = SUM ( discharge_summary[bed_days] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: e0d38d86-d626-58ef-8cb9-92ae0f41595b
+
+	measure Hospitals = DISTINCTCOUNTNOBLANK ( discharge_summary[facility_id] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 16ad7683-0b51-5cbd-82fb-d4870aaec931
+
+	measure '% of Stays' = DIVIDE ( [Stays], CALCULATE ( [Stays], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Volume
+		lineageTag: 7855cd97-819f-5f68-a90a-97d0eec34011
+
+	measure 'Avg Length of Stay' = DIVIDE ( [Bed Days], [Stays] )
+		formatString: 0.00
+		displayFolder: Length of stay
+		lineageTag: 5a1c62ca-3a53-559e-b6f4-715600b96cfe
+
+	measure 'Expected Bed Days' = SUM ( discharge_summary[expected_bed_days] )
+		formatString: #,0
+		displayFolder: Length of stay
+		lineageTag: 8f53cee5-a454-5d7b-a0f0-f541fc30eb3e
+
+	measure 'LOS O/E' = DIVIDE ( [Bed Days], [Expected Bed Days] )
+		formatString: 0.00
+		displayFolder: Length of stay
+		lineageTag: 71379d38-d507-54d1-a736-25990880aaab
+
+	measure 'Excess Bed Days' = [Bed Days] - [Expected Bed Days]
+		formatString: #,0
+		displayFolder: Length of stay
+		lineageTag: 49749622-32e3-5a7d-8727-c5c1237d20ae
+
+	measure 'Long Stays %' = DIVIDE ( SUM ( discharge_summary[long_stays] ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Length of stay
+		lineageTag: 5b328ba2-c6ac-5eaa-a40e-0706f1822dc5
+
+	measure 'Long Stay Bed-Day Share' = DIVIDE ( SUM ( discharge_summary[long_stay_bed_days] ), [Bed Days] )
+		formatString: 0.0%
+		displayFolder: Length of stay
+		lineageTag: bb8c1010-aaf0-5328-9012-9457292b93e1
+
+	measure Deaths = SUM ( discharge_summary[deaths] )
+		formatString: #,0
+		displayFolder: Outcomes
+		lineageTag: b712a132-67ce-520a-b03e-30373287b3b9
+
+	measure 'Mortality %' = DIVIDE ( [Deaths], [Stays] )
+		formatString: 0.00%
+		displayFolder: Outcomes
+		lineageTag: f938341e-a021-538d-aa29-a5540159f7e7
+
+	measure 'Expected Deaths' = SUM ( discharge_summary[expected_deaths] )
+		formatString: #,0
+		displayFolder: Outcomes
+		lineageTag: c19cc29e-aea2-5345-9e4c-86e2103d945b
+
+	measure 'Mortality O/E' = DIVIDE ( SUM ( discharge_summary[deaths_risk_rated] ), [Expected Deaths] )
+		formatString: 0.00
+		displayFolder: Outcomes
+		lineageTag: d6173f25-c82a-5353-9fbc-f20c14b990e5
+
+	measure 'Left AMA %' = DIVIDE ( SUM ( discharge_summary[left_ama] ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+		lineageTag: f24c7eb9-128a-59c3-8c54-d3b39f76fdcb
+
+	measure 'Discharged Home %' = DIVIDE ( SUM ( discharge_summary[discharged_home] ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+		lineageTag: a086cc4d-8a3e-5948-ba49-f4bd6865b5c3
+
+	measure 'ED Admission %' = DIVIDE ( SUM ( discharge_summary[ed_stays] ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+		lineageTag: 4a76c8bc-ba4d-526f-80ff-9138f1a315b3
+
+	measure 'Total Charges' = SUM ( discharge_summary[total_charges] )
+		formatString: \$#,0
+		displayFolder: Finance
+		lineageTag: fe732663-cd33-5b8a-bc1b-320bf99431c9
+
+	measure 'Total Costs' = SUM ( discharge_summary[total_costs] )
+		formatString: \$#,0
+		displayFolder: Finance
+		lineageTag: 8dc3b4a8-28f3-5526-bc9f-a591c7787ecd
+
+	measure Markup = DIVIDE ( [Total Charges], [Total Costs] )
+		formatString: 0.00\x
+		displayFolder: Finance
+		lineageTag: 62f44113-98f4-5bfd-8d13-2be138d49bbb
+
+	measure 'Avg Cost per Stay' = DIVIDE ( [Total Costs], SUM ( discharge_summary[priced_stays] ) )
+		formatString: $#,0
+		displayFolder: Finance
+		lineageTag: 7e6f49c3-cbb7-5cf9-ba7e-7573c46cbe6f
+
+	measure 'Cost per Bed Day' = DIVIDE ( [Total Costs], SUM ( discharge_summary[priced_bed_days] ) )
+		formatString: $#,0
+		displayFolder: Finance
+		lineageTag: d9b48793-d8e5-5d01-b4e2-8a9d5aa9ac88
+
+	measure 'Charge Index' = DIVIDE ( [Total Charges], SUM ( discharge_summary[expected_charges] ) )
+		formatString: 0.00
+		displayFolder: Finance
+		lineageTag: ab19741c-be4a-541f-aa2e-c6ea98f42fbc
+
+	measure 'Cost Index' = DIVIDE ( [Total Costs], SUM ( discharge_summary[expected_costs] ) )
+		formatString: 0.00
+		displayFolder: Finance
+		lineageTag: a85fc659-a1d4-5f0d-874c-e2cd62326ccb
+
+	measure '% of Costs' = DIVIDE ( [Total Costs], CALCULATE ( [Total Costs], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: 2e2b98ec-cab1-572c-9829-bdb1f5ca50e4
+
+	measure 'Medicare %' = DIVIDE ( CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] = "Medicare" ) ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Payer mix
+		lineageTag: cb224082-36fc-50e0-bd23-d43798a20f4d
+
+	measure 'Medicaid %' = DIVIDE ( CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] = "Medicaid" ) ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Payer mix
+		lineageTag: 976c89a1-1807-5872-bf7c-a672f05bf41c
+
+	measure 'Private %' = DIVIDE ( CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] = "Private" ) ), [Stays] )
+		formatString: 0.0%
+		displayFolder: Payer mix
+		lineageTag: 6b94a631-ecc3-5fd6-996b-c30f88a6db41
+
+	measure 'Government Payer %' =
+			DIVIDE (
+			    CALCULATE ( [Stays], KEEPFILTERS ( payer_groups[payer_group] IN { "Medicare", "Medicaid" } ) ),
+			    [Stays]
+			)
+		formatString: 0.0%
+		displayFolder: Payer mix
+		lineageTag: 2e85fa4d-ba3f-54a8-8459-4b6f45ae9363
+
+	measure 'Statewide Mortality %' = CALCULATE ( [Mortality %], REMOVEFILTERS () )
+		formatString: 0.00%
+		displayFolder: Statewide
+		lineageTag: 79fc2e91-d2ac-5034-8fa4-956035d090c8
+
+	measure 'Statewide Avg Length of Stay' = CALCULATE ( [Avg Length of Stay], REMOVEFILTERS () )
+		formatString: 0.00
+		displayFolder: Statewide
+		lineageTag: 460f8651-e0e2-55cd-9361-1d802f6f80db
+
+	measure 'Statewide Markup' = CALCULATE ( [Markup], REMOVEFILTERS () )
+		formatString: 0.00\x
+		displayFolder: Statewide
+		lineageTag: 813dc731-5505-5ed1-bc89-5d7f74d42e6a
+
+	measure 'Statewide Cost per Bed Day' = CALCULATE ( [Cost per Bed Day], REMOVEFILTERS () )
+		formatString: $#,0
+		displayFolder: Statewide
+		lineageTag: 4cdd4847-9bf7-5fda-aca2-f4df8dffd508
+
+	measure 'Markup vs State' = [Markup] - [Statewide Markup]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Statewide
+		lineageTag: 2c844882-6306-569b-9250-a90d923c9d82
+
+	measure 'Selection Label' =
+			VAR Regions =
+			    IF ( ISFILTERED ( hospitals[region] ),
+			        CONCATENATEX ( VALUES ( hospitals[region] ), hospitals[region], ", " ), "All regions" )
+			VAR Payers =
+			    IF ( ISFILTERED ( payer_groups[payer_group] ),
+			        CONCATENATEX ( VALUES ( payer_groups[payer_group] ), payer_groups[payer_group], ", " ), "all payers" )
+			VAR Ages =
+			    IF ( ISFILTERED ( age_groups[age_group] ),
+			        "ages " & CONCATENATEX ( VALUES ( age_groups[age_group] ), age_groups[age_group], ", " ), "all ages" )
+			RETURN
+			    Regions & " · " & Payers & " · " & Ages & " · " & FORMAT ( [Stays], "#,0" ) & " stays"
+		displayFolder: Labels
+		lineageTag: 0ad8506b-0c15-5f72-9aaa-e83b07fa15d8
+
+	measure 'Peer Group Label' = SELECTEDVALUE ( hospitals[peer_group], "Select one hospital" )
+		displayFolder: Labels
+		lineageTag: 6bbd68c1-2a24-5b43-8ec7-cfc92ef0235a
+
+	measure 'Mortality Outlier Label' = SELECTEDVALUE ( hospitals[mortality_outlier], "Select one hospital" )
+		displayFolder: Labels
+		lineageTag: 4993bc02-f825-5ffe-a87b-19416165afd1
+
+	measure 'LOS Outlier Label' = SELECTEDVALUE ( hospitals[los_outlier], "Select one hospital" )
+		displayFolder: Labels
+		lineageTag: f5dde6d2-8e3d-55e4-bd2f-516e5dd8d1b2
+
+	measure 'Hospital Title' =
+			IF (
+			    HASONEVALUE ( hospitals[hospital_label] ),
+			    VALUES ( hospitals[hospital_label] ) & " vs New York State",
+			    "Select one hospital"
+			)
+		displayFolder: Labels
+		lineageTag: 5b056a68-cc12-5916-b42d-9d8410403890
+
+	measure 'Stays (Named Hospitals)' = CALCULATE ( [Stays], NOT ISBLANK ( discharge_summary[facility_id] ) )
+		formatString: #,0
+		displayFolder: Helpers
+		lineageTag: c7151272-9e05-56e5-b575-1c51d5718675
+
+	measure 'Markup (Named Hospitals)' = CALCULATE ( [Markup], NOT ISBLANK ( discharge_summary[facility_id] ) )
+		formatString: 0.00
+		displayFolder: Helpers
+		lineageTag: c9f9e26a-40d7-517d-b961-15ce6cc37497
+
+	measure 'LOS O/E (Named Hospitals)' = CALCULATE ( [LOS O/E], NOT ISBLANK ( discharge_summary[facility_id] ) )
+		formatString: 0.00
+		displayFolder: Helpers
+		lineageTag: 23707f7d-254f-50e9-ad9a-98914f239968
+
+	measure 'Bed Days (Top 10 DRGs)' = IF ( RANKX ( ALLSELECTED ( drgs[drg_label] ), [Bed Days], , DESC ) <= 10, [Bed Days] )
+		formatString: #,0
+		displayFolder: Helpers
+		lineageTag: 1a80c223-a9e5-5cba-b983-3aa9f71b7f75
+
+	measure 'Stays (Top 10 DRGs)' = IF ( RANKX ( ALLSELECTED ( drgs[drg_label] ), [Stays], , DESC ) <= 10, [Stays] )
+		formatString: #,0
+		displayFolder: Helpers
+		lineageTag: 617b7832-799d-5f31-8485-45d3330908dc
+
+	measure 'Excess Bed Days (Top 15 Hospitals)' =
+			VAR Bench = FILTER ( ALLSELECTED ( hospitals[hospital_label], hospitals[is_benchmarkable] ), hospitals[is_benchmarkable] )
+			RETURN
+			    IF (
+			        SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE ()
+			            && RANKX ( Bench, [Excess Bed Days], , DESC ) <= 15,
+			        [Excess Bed Days]
+			    )
+		formatString: #,0
+		displayFolder: Helpers
+		lineageTag: bdbd61cd-394b-5b1b-8f4f-de3188ecc007
+
+	measure 'Benchmark Cost Index' = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [Cost Index] )
+		formatString: 0.00
+		displayFolder: Helpers
+		lineageTag: 85ec9e74-c721-5445-bd81-b2342c370fd7
+
+	measure 'Benchmark Charge Index' = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [Charge Index] )
+		formatString: 0.00
+		displayFolder: Helpers
+		lineageTag: e25e636f-3ecb-50e3-99dd-ce2d71a01169
+
+	measure 'Benchmark LOS O/E' = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [LOS O/E] )
+		formatString: 0.00
+		displayFolder: Helpers
+		lineageTag: c4a21cb8-7596-52a9-b383-4b404d9f59fc
+
+	measure 'Benchmark Mortality O/E' =
+			IF (
+			    SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE ()
+			        && (
+			            SELECTEDVALUE ( hospitals[expected_deaths] ) >= 50
+			                || SELECTEDVALUE ( hospitals[mortality_outlier] ) <> "Within limits"
+			        ),
+			    [Mortality O/E]
+			)
+		formatString: 0.00
+		displayFolder: Helpers
+		lineageTag: 59076db3-16e3-5947-b395-ad849b5174fc
+
+	measure 'Benchmark Stays' = IF ( SELECTEDVALUE ( hospitals[is_benchmarkable] ) = TRUE (), [Stays] )
+		formatString: #,0
+		displayFolder: Helpers
+		lineageTag: 685f5d58-b176-5699-8cfa-cabd8524c626
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+		lineageTag: fe48c9d8-2a59-5292-a234-419e6e9e09c8
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

@@ -1,0 +1,396 @@
+table hospitals
+	lineageTag: de592430-9c11-54cc-be5d-972e51e8c5f2
+
+	column facility_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: facility_id
+		lineageTag: 00b5a20a-6800-505b-942b-a3301776d0d1
+
+		annotation SummarizationSetBy = User
+
+	column facility_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: facility_name
+		lineageTag: 323bffb8-6449-5158-8d7b-a4b022ce6167
+
+		annotation SummarizationSetBy = User
+
+	column hospital_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hospital_label
+		lineageTag: 242b3c31-a8b9-56f4-83a7-db6ed1546bb8
+
+		annotation SummarizationSetBy = User
+
+	column hospital_county
+		dataType: string
+		summarizeBy: none
+		sourceColumn: hospital_county
+		lineageTag: 5d2823c7-c126-54ef-99ee-9450fa9b5197
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+		lineageTag: 9ebeb461-6b63-5f35-afe0-2e3b0b9c5932
+
+		annotation SummarizationSetBy = User
+
+	column peer_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: peer_group
+		lineageTag: 57d051db-6f6e-52ab-8c18-67474924502c
+
+		annotation SummarizationSetBy = User
+
+	column is_benchmarkable
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_benchmarkable
+		lineageTag: e33fd719-6978-5371-9a45-eda5b661a0b2
+
+		annotation SummarizationSetBy = User
+
+	column stays
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: stays
+		lineageTag: d2d876a2-c35f-5962-96d7-b59e121b20d9
+
+		annotation SummarizationSetBy = User
+
+	column bed_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: bed_days
+		lineageTag: 46ef5586-85d0-569a-8aec-1d4a48e6523e
+
+		annotation SummarizationSetBy = User
+
+	column avg_severity
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: avg_severity
+		lineageTag: 09463110-e3c8-50ed-b85c-e1f23fc855a3
+
+		annotation SummarizationSetBy = User
+
+	column pct_major_extreme
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_major_extreme
+		lineageTag: 690090ab-094b-5aa3-b93a-77197780437f
+
+		annotation SummarizationSetBy = User
+
+	column pct_surgical
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_surgical
+		lineageTag: a54c6a7d-4412-529d-9a76-8472a6bf7e1b
+
+		annotation SummarizationSetBy = User
+
+	column avg_los
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: avg_los
+		lineageTag: 488d5e71-a495-53fb-8d87-e7901a9572cb
+
+		annotation SummarizationSetBy = User
+
+	column expected_bed_days
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: expected_bed_days
+		lineageTag: 56ebff44-1860-5473-8438-9fce127090a9
+
+		annotation SummarizationSetBy = User
+
+	column los_oe
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: los_oe
+		lineageTag: b1bf6a23-1c2f-5d93-8a45-ba96f4da5983
+
+		annotation SummarizationSetBy = User
+
+	column excess_bed_days
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: excess_bed_days
+		lineageTag: 3899873a-e8f1-5456-89b9-4d0b36ec5538
+
+		annotation SummarizationSetBy = User
+
+	column deaths
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: deaths
+		lineageTag: c3d68835-7dfe-5a7e-b4b5-7439d8a15b99
+
+		annotation SummarizationSetBy = User
+
+	column mortality_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: mortality_pct
+		lineageTag: fb6e0290-9aea-57dd-8930-19265debc176
+
+		annotation SummarizationSetBy = User
+
+	column expected_deaths
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_deaths
+		lineageTag: b12d869b-4266-580c-b713-5703388c4269
+
+		annotation SummarizationSetBy = User
+
+	column mortality_oe
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: mortality_oe
+		lineageTag: 22219cf3-50e3-5419-9a9f-83a5284b8ad7
+
+		annotation SummarizationSetBy = User
+
+	column total_charges
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: total_charges
+		lineageTag: 543a61f9-ecfc-5d5a-8327-38418f155ae1
+
+		annotation SummarizationSetBy = User
+
+	column total_costs
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: total_costs
+		lineageTag: f38a7622-1525-5794-86a6-dc9244109308
+
+		annotation SummarizationSetBy = User
+
+	column markup
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: markup
+		lineageTag: d401b94b-7209-54e2-892f-0ac624d89c7f
+
+		annotation SummarizationSetBy = User
+
+	column avg_cost_per_stay
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: avg_cost_per_stay
+		lineageTag: 70d7d7c0-3ab4-5b87-a878-5605d6b95ff0
+
+		annotation SummarizationSetBy = User
+
+	column cost_per_day
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: cost_per_day
+		lineageTag: bd26bb2c-313a-5dca-8c5f-93127bd31cd5
+
+		annotation SummarizationSetBy = User
+
+	column charge_index
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: charge_index
+		lineageTag: cd173657-68b7-50e0-b3b0-2e4c95519afa
+
+		annotation SummarizationSetBy = User
+
+	column cost_index
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: cost_index
+		lineageTag: 9c97c1bf-057e-5664-a368-29985a283230
+
+		annotation SummarizationSetBy = User
+
+	column pct_emergency_dept
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_emergency_dept
+		lineageTag: cfb8d464-e052-5047-b6ad-025d03f89577
+
+		annotation SummarizationSetBy = User
+
+	column pct_left_ama
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_left_ama
+		lineageTag: ef269c89-1973-5fbd-9df3-e19ee28201bd
+
+		annotation SummarizationSetBy = User
+
+	column pct_discharged_home
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_discharged_home
+		lineageTag: cda28beb-75d6-5c7d-9860-2e85e06d1c94
+
+		annotation SummarizationSetBy = User
+
+	column pct_out_of_state
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_out_of_state
+		lineageTag: ca1fb1ec-0b6b-5c54-9602-edd2f631de49
+
+		annotation SummarizationSetBy = User
+
+	column pct_medicare
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_medicare
+		lineageTag: 6eb5fddc-f941-5ccf-9ffe-93ef7510ba00
+
+		annotation SummarizationSetBy = User
+
+	column pct_medicaid
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pct_medicaid
+		lineageTag: 5fff4fe9-4ecb-5eba-be0f-fbfb9f13b781
+
+		annotation SummarizationSetBy = User
+
+	column pct_private
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_private
+		lineageTag: 2ee9d85b-360b-5c97-8a42-12dec2213af3
+
+		annotation SummarizationSetBy = User
+
+	column pct_self_pay
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: pct_self_pay
+		lineageTag: edfe1aec-be39-5534-b73f-66e062c5dc32
+
+		annotation SummarizationSetBy = User
+
+	column mortality_z_adj
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: mortality_z_adj
+		lineageTag: cd8e088f-0dbc-56c5-abcc-52842f3b307c
+
+		annotation SummarizationSetBy = User
+
+	column los_z_adj
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: los_z_adj
+		lineageTag: efb24bf1-7139-51ff-8a51-45d02e1c4296
+
+		annotation SummarizationSetBy = User
+
+	column mortality_outlier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mortality_outlier
+		lineageTag: 52b6dedd-6868-51f2-bd52-6ca2ae9cfe10
+
+		annotation SummarizationSetBy = User
+
+	column los_outlier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: los_outlier
+		lineageTag: b6013a3d-b052-5843-bd8f-0a57da8f6bad
+
+		annotation SummarizationSetBy = User
+
+	partition hospitals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "hospitals.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"facility_id", Int64.Type},
+				        {"facility_name", type text},
+				        {"hospital_label", type text},
+				        {"hospital_county", type text},
+				        {"region", type text},
+				        {"peer_group", type text},
+				        {"is_benchmarkable", type logical},
+				        {"stays", Int64.Type},
+				        {"bed_days", Int64.Type},
+				        {"avg_severity", type number},
+				        {"pct_major_extreme", type number},
+				        {"pct_surgical", type number},
+				        {"avg_los", type number},
+				        {"expected_bed_days", type number},
+				        {"los_oe", type number},
+				        {"excess_bed_days", type number},
+				        {"deaths", Int64.Type},
+				        {"mortality_pct", type number},
+				        {"expected_deaths", type number},
+				        {"mortality_oe", type number},
+				        {"total_charges", type number},
+				        {"total_costs", type number},
+				        {"markup", type number},
+				        {"avg_cost_per_stay", type number},
+				        {"cost_per_day", type number},
+				        {"charge_index", type number},
+				        {"cost_index", type number},
+				        {"pct_emergency_dept", type number},
+				        {"pct_left_ama", type number},
+				        {"pct_discharged_home", type number},
+				        {"pct_out_of_state", type number},
+				        {"pct_medicare", type number},
+				        {"pct_medicaid", type number},
+				        {"pct_private", type number},
+				        {"pct_self_pay", type number},
+				        {"mortality_z_adj", type number},
+				        {"los_z_adj", type number},
+				        {"mortality_outlier", type text},
+				        {"los_outlier", type text}
+				    }, "en-US")
+				in
+				    Typed
+

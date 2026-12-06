@@ -1,0 +1,7 @@
+payer_group,payer_sort
+Medicare,1
+Medicaid,2
+Private,3
+Self-pay,4
+Other,5
+Unknown,6
