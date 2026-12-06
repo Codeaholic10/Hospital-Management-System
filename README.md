@@ -12,6 +12,8 @@ An end-to-end data analysis project on **real hospital data**: every inpatient s
 | Median charge per stay | **$47,244** |
 | Primary payer | Medicare 42.3% · Medicaid 28.9% · Private 14.5% · Blue Cross/Blue Shield 9.3% |
 
+> **Read the report:** [Findings and recommendations](docs/findings_and_recommendations.md), covering what the data shows and what a hospital system or the state should do about it, with sized impacts and a prioritized action plan.
+
 ## Key findings
 
 From 35 SQL business questions ([full write-up](docs/sql_findings.md)):
@@ -89,6 +91,7 @@ The data supports the questions a hospital system's leadership or a state health
 ├── docs/
 │   ├── data_dictionary.md      # every table and column
 │   ├── data_quality_report.md  # what was found in the data and how it was handled
+│   ├── findings_and_recommendations.md  # final report: findings, sized recommendations, action plan
 │   ├── sql_findings.md         # top 10 findings and method notes
 │   └── statistical_findings.md # which differences are real, with effect sizes
 └── legacy/                     # the original synthetic-data version of this project
@@ -220,11 +223,11 @@ All 2,196,737 source rows load, and no rows are dropped. Problems are fixed with
 
 - [x] **1. Data foundation:** real public dataset, reproducible download, staging → star schema, data quality checks
 - [x] **2. SQL analysis:** 35 business questions across 6 themes, with risk-adjusted benchmarking and hospital peer groups
-- [x] **3. Analytics layer:** `analytics` schema with KPI views by hospital, DRG, payer and region, risk-adjustment norms and 14 reconciliation tests
+- [x] **3. Analytics layer:** `analytics` schema with KPI views by hospital, DRG, payer and region, risk-adjustment norms and 19 reconciliation tests
 - [x] **4. Python notebook:** 11 charts covering demand, price variation, risk-adjusted mortality funnel plot, efficiency vs outcomes, payer equity and sepsis
 - [x] **5. Statistics:** overdispersion-adjusted outlier detection, price variance decomposition and regression, payer-adjusted GLMs for length of stay, leaving against advice and death
 - [x] **6. Power BI dashboard:** 5-page report (`.pbix`) generated as a Power BI project from code, with 50 DAX measures and a risk-adjusted data model; verified against the SQL check values
-- [ ] 7. Findings and recommendations write-up
+- [x] **7. Findings and recommendations:** [final report](docs/findings_and_recommendations.md) with six findings, sized recommendations and a prioritized action plan tied to dashboard KPIs
 
 ## Source and attribution
 
