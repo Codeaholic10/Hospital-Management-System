@@ -22,6 +22,18 @@ From 35 SQL business questions ([full write-up](docs/sql_findings.md)):
 - **Outcomes differ widely once case mix is accounted for.** Comparable general hospitals range from 0.32x to 1.73x their expected deaths.
 - **Payer type shows up in outcomes.** With the same condition and severity, Medicaid patients leave against medical advice 3x as often as privately insured patients.
 
+## Visual highlights
+
+From the [analysis notebook](notebooks/01_hospital_performance.ipynb) (all 11 charts are in [`reports/figures/`](reports/figures/)):
+
+![For the same stay, the priciest hospital charges 10x to 19x the cheapest](reports/figures/05_price_variation.png)
+
+![Funnel plot of risk-adjusted hospital mortality](reports/figures/08_mortality_funnel.png)
+
+![Hospitals with shorter stays also tend to have fewer deaths](reports/figures/09_efficiency_vs_mortality.png)
+
+![Stays of 15+ days are 8% of admissions but 37% of bed-days](reports/figures/03_long_stays_bed_days.png)
+
 ## Business questions
 
 The data supports the questions a hospital system's leadership or a state health department would ask:
@@ -55,6 +67,9 @@ The data supports the questions a hospital system's leadership or a state health
 │       ├── 04_outcomes.sql     # Q21-25 mortality, risk-adjusted performance
 │       ├── 05_payer_mix.sql    # Q26-30 who pays, and whether it matters
 │       └── 06_hospital_benchmarking.sql  # Q31-35 rankings, concentration, scorecard
+├── notebooks/
+│   └── 01_hospital_performance.ipynb  # charts, hospital benchmarking, funnel plots
+├── reports/figures/            # the notebook's 11 charts as PNG
 ├── docs/
 │   ├── data_dictionary.md      # every table and column
 │   ├── data_quality_report.md  # what was found in the data and how it was handled
@@ -64,7 +79,7 @@ The data supports the questions a hospital system's leadership or a state health
 
 ## Build the database
 
-Requirements: PostgreSQL 15 or later, and Python 3.9 or later with `requests` (`pip install -r requirements.txt`). Run these from the repository root:
+Requirements: PostgreSQL 15 or later, and Python 3.10 or later (`pip install -r requirements.txt`). Run these from the repository root:
 
 ```bash
 python scripts/download_data.py
@@ -79,6 +94,13 @@ psql -U postgres -d hospital_analytics -f sql/analysis/01_overview.sql   # 00 th
 ```
 
 After reloading the data, recalculate the KPI views with `SELECT analytics.refresh_all();`.
+
+To re-run the notebook, set your database password in `PGPASSWORD` (and `PGHOST`, `PGPORT`, `PGUSER` or `PGDATABASE` if they differ from the defaults), then open it in Jupyter or run:
+
+```bash
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 01_hospital_performance.ipynb
+```
 
 ## Data model
 
@@ -158,7 +180,7 @@ All 2,196,737 source rows load, and no rows are dropped. Problems are fixed with
 - [x] **1. Data foundation:** real public dataset, reproducible download, staging → star schema, data quality checks
 - [x] **2. SQL analysis:** 35 business questions across 6 themes, with risk-adjusted benchmarking and hospital peer groups
 - [x] **3. Analytics layer:** `analytics` schema with KPI views by hospital, DRG, payer and region, risk-adjustment norms and 14 reconciliation tests
-- [ ] 4. Python notebook: exploration, hospital benchmarking, risk-adjusted outcomes
+- [x] **4. Python notebook:** 11 charts covering demand, price variation, risk-adjusted mortality funnel plot, efficiency vs outcomes, payer equity and sepsis
 - [ ] 5. Statistics: price variation tests, length of stay and mortality models
 - [ ] 6. Dashboard (Power BI or Tableau)
 - [ ] 7. Findings and recommendations write-up
